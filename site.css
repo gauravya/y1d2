@@ -1,0 +1,39 @@
+body {
+  max-width: 70ch;
+  margin: 0 auto;
+  padding: 1rem;
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Home page: small things hung on a white wall. */
+body.wall {
+  max-width: 68rem;
+  padding: 1.5rem;
+}
+
+.label {
+  font-size: 0.8rem;
+  margin: 0 0 4rem;
+}
+
+.things {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5rem 4.5rem;
+  padding-bottom: 6rem;
+}
+
+.things img {
+  display: block;
+  width: auto;
+}
+
+.things .s { height: 6rem; }
+.things .m { height: 8.5rem; }
+.things .l { height: 11rem; }
