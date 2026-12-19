@@ -37,3 +37,13 @@ body.wall {
 .things .s { height: 6rem; }
 .things .m { height: 8.5rem; }
 .things .l { height: 11rem; }
+
+/* Phones: bigger drawings, smaller gaps. */
+@media (max-width: 40rem) {
+  body.wall { padding: 1rem; }
+  .label { margin-bottom: 2.5rem; }
+  .things { gap: 3rem 1.5rem; justify-content: space-around; }
+  .things .s { height: 8rem; }
+  .things .m { height: 11rem; }
+  .things .l { height: 13rem; }
+}
