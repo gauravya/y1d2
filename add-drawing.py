@@ -4,6 +4,7 @@
   drawing                      newest image in ~/Downloads, medium size
   drawing photo.jpg            that file
   drawing photo.jpg l          size s, m or l
+  drawing photo.jpg l some-name   name it some-name instead of by date
   drawing --no-push ...        change the files but don't commit or push
 """
 import re, subprocess, sys, tempfile
@@ -19,7 +20,8 @@ args = sys.argv[1:]
 push = "--no-push" not in args
 args = [a for a in args if a != "--no-push"]
 size = next((a for a in args if a in ("s", "m", "l")), "m")
-paths = [a for a in args if a not in ("s", "m", "l")]
+paths = [a for a in args if Path(a).expanduser().is_file()]
+names = [a for a in args if a not in ("s", "m", "l") and a not in paths]
 
 if paths:
     src = Path(paths[0]).expanduser()
@@ -30,11 +32,11 @@ else:
     src = max(found, key=lambda p: p.stat().st_mtime)
 print(f"Using {src}")
 
-# Name it by date: 2026-12-19, then 2026-12-19-2 and so on.
-name = date.today().isoformat()
-n = 2
+# Name it as given, or by date: 2026-12-19, then 2026-12-19-2 and so on.
+base = names[0] if names else date.today().isoformat()
+name, n = base, 2
 while (IMAGES / f"{name}.png").exists():
-    name = f"{date.today().isoformat()}-{n}"
+    name = f"{base}-{n}"
     n += 1
 
 # sips reads iPhone HEIC as well as JPG and PNG.
@@ -52,6 +54,8 @@ if box:
     img = img.crop((max(box[0] - pad, 0), max(box[1] - pad, 0),
                     min(box[2] + pad, img.width), min(box[3] + pad, img.height)))
 
+# Full size is what opens on a tap: 3000px is plenty and keeps phones happy.
+img.thumbnail((3000, 3000), Image.LANCZOS)
 img.save(IMAGES / f"{name}.png", optimize=True)
 small = img.resize((round(img.width * 360 / img.height), 360), Image.LANCZOS)
 small.save(IMAGES / "small" / f"{name}.webp", quality=85)
