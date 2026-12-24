@@ -5,6 +5,7 @@
   drawing photo.jpg            that file
   drawing photo.jpg l          size s, m or l
   drawing photo.jpg l some-name   name it some-name instead of by date
+  drawing photo.jpg 2026-12-21    the day it was drawn, if not today
   drawing --no-push ...        change the files but don't commit or push
 """
 import re, subprocess, sys, tempfile
@@ -21,7 +22,9 @@ push = "--no-push" not in args
 args = [a for a in args if a != "--no-push"]
 size = next((a for a in args if a in ("s", "m", "l")), "m")
 paths = [a for a in args if Path(a).expanduser().is_file()]
-names = [a for a in args if a not in ("s", "m", "l") and a not in paths]
+dates = [a for a in args if re.fullmatch(r"\d{4}-\d\d-\d\d", a)]
+day = date.fromisoformat(dates[0]).isoformat() if dates else date.today().isoformat()
+names = [a for a in args if a not in ("s", "m", "l") and a not in paths + dates]
 
 if paths:
     src = Path(paths[0]).expanduser()
@@ -33,7 +36,7 @@ else:
 print(f"Using {src}")
 
 # Name it as given, or by date: 2026-12-19, then 2026-12-19-2 and so on.
-base = names[0] if names else date.today().isoformat()
+base = names[0] if names else day
 name, n = base, 2
 while (IMAGES / f"{name}.png").exists():
     name = f"{base}-{n}"
@@ -60,7 +63,7 @@ img.save(IMAGES / f"{name}.png", optimize=True)
 small = img.resize((round(img.width * 360 / img.height), 360), Image.LANCZOS)
 small.save(IMAGES / "small" / f"{name}.webp", quality=85)
 
-line = (f'<a href="/images/{name}.png"><img class="{size}" '
+line = (f'<a href="/images/{name}.png" data-date="{day}"><img class="{size}" '
         f'src="/images/small/{name}.webp" width="{small.width}" height="360"></a>')
 index = SITE / "index.html"
 html, count = re.subn(r'(<div class="things">\n)', rf"\g<1>{line}\n", index.read_text(), count=1)

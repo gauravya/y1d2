@@ -5,23 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gaurav Yadav</title>
 <link rel="stylesheet" href="/site.css">
+<script defer src="/gallery.js"></script>
 </head>
 <body class="wall">
 
 <p class="label">Gaurav Yadav<br>
 <a href="/now">Now</a></p>
 
-<!-- One line per thing. Class s, m or l sets how big it hangs. The link opens the full-size file. -->
+<!-- One line per thing. Class s, m or l sets how big it hangs. data-date is the day it was drawn. -->
 <div class="things">
-<a href="/images/free-on-the-edge-wifi.png"><img class="l" src="/images/small/free-on-the-edge-wifi.webp" width="229" height="360"></a>
+<a href="/images/masterchef.png" data-date="2026-12-22"><img class="l" src="/images/small/masterchef.webp" width="229" height="360"></a>
+<a href="/images/adding-leaving.png" data-date="2026-12-21"><img class="l" src="/images/small/adding-leaving.webp" width="232" height="360"></a>
+<a href="/images/free-on-the-edge-wifi.png" data-date="2026-12-20"><img class="l" alt="Free on the edge Wi-Fi" src="/images/small/free-on-the-edge-wifi.webp" width="229" height="360"></a>
 <a href="/images/running-is-bad-for-your-knees.png"><img class="s" src="/images/small/running-is-bad-for-your-knees.webp" width="1101" height="360"></a>
 <a href="/images/beardy-hairy-hope.png"><img class="l" src="/images/small/beardy-hairy-hope.webp" width="243" height="360"></a>
 <a href="/images/keeping-him-safe.png"><img class="m" src="/images/small/keeping-him-safe.webp" width="289" height="360"></a>
 <a href="/images/it-grows-on-you.png"><img class="m" src="/images/small/it-grows-on-you.webp" width="265" height="360"></a>
-<a href="/images/your-shoes-in-mexico.png"><img class="s" src="/images/small/your-shoes-in-mexico.webp" width="455" height="360"></a>
+<a href="/images/your-shoes-in-mexico.png"><img class="s" alt="Your shoes in Mexico" src="/images/small/your-shoes-in-mexico.webp" width="455" height="360"></a>
 <a href="/images/it-comes-after-you.png"><img class="l" src="/images/small/it-comes-after-you.webp" width="325" height="360"></a>
 <a href="/images/heystack.png"><img class="m" src="/images/small/heystack.webp" width="272" height="360"></a>
 </div>
 
+<dialog id="gallery" aria-label="Drawings">
+  <button class="close" aria-label="Close gallery" autofocus>×</button>
+  <div class="display"></div>
+  <div class="caption">
+    <button class="previous" aria-label="Previous drawing">‹</button>
+    <div aria-live="polite" aria-atomic="true">
+      <i></i>
+      <small></small>
+    </div>
+    <button class="next" aria-label="Next drawing">›</button>
+  </div>
+</dialog>
 </body>
 </html>
